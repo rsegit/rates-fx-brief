@@ -25,13 +25,17 @@ ECB Data API ──> fetch.py ──> DuckDB ──> snapshot.py ──> snapsho
    don't create duplicates.
 2. **`snapshot.py`** queries DuckDB (SQL window functions) for the latest value
    and the 1-day and 1-week change of each series: rates in bp, FX in percent.
-   It also computes the 2s10s slope. Every figure is labelled with its source:
-   `"ECB, as published"` or `"calculated: 10Y minus 2Y"`.
+   It also computes the 2s10s slope. Every figure is labelled with its source type:
+   **published** (€STR), **fixing** (ECB FX reference rates: a once-a-day fixing,
+   not a live quote), **fitted** (the AAA curve, which the ECB estimates with a
+   Svensson model) or **calculated** (2s10s, computed in this pipeline).
 3. **`brief.py`** sends the snapshot to Claude and gets the brief back in a fixed
    schema (headline, rates, FX, up to three watch points), validated with Pydantic.
-   Python then extracts every number from the text and checks it against the
-   snapshot. Anything that doesn't match is flagged in the brief as
-   "Check failed" instead of being published silently.
+   For every number it writes, the model also states which series and field the
+   number comes from. Python then checks that every number in the text is linked
+   to a series, and that each one matches the value of that exact series and field.
+   Anything that doesn't match is flagged in the brief as "Check failed" instead
+   of being published silently.
 4. **GitHub Actions** (`.github/workflows/daily.yml`) runs the whole chain on
    weekdays at 06:30 UTC and commits the snapshot and brief back to the repository.
    The API key is stored as a GitHub secret, never in the code.
@@ -51,14 +55,13 @@ ECB Data API ──> fetch.py ──> DuckDB ──> snapshot.py ──> snapsho
 
 ## Known limitations and next steps
 
-- **The check verifies that a number exists, not that it belongs to the right series.**
-  "EURUSD fell 0.29%" would pass, because 0.29 is in the snapshot (as EURCHF).
-  Next step: have the model return, per figure, the series it refers to, and check
-  that pairing in Python.
-- **"As published" is not the same as "quoted".** The ECB AAA curve is itself a
-  fitted model (Svensson), not traded quotes, and the ECB reference rates are a
-  daily fixing, not a live market price. The brief labels sources, but a production
-  version should distinguish quoted, fitted and derived figures explicitly.
+- **The series check relies on the model's own labelling.** If the model attaches
+  a number to the wrong series, the check catches it. But a sentence that names
+  one currency while the figure is labelled as another would still pass. A next
+  step is to match the series name in the sentence to the label as well.
+- **No live quotes.** All inputs are end-of-day ECB data: fixings, a fitted curve
+  and a published overnight rate. A production brief would add market quotes
+  (e.g. swaps, futures) and mark them as quoted.
 - **Timing.** ECB rates data lags FX by about one business day, so a morning brief
   mixes dates. The snapshot keeps the date per series.
 - **Credentials.** The workflow uses a stored API key. A cleaner setup would use
@@ -83,8 +86,8 @@ python brief.py
 - [x] Schedule daily runs with GitHub Actions
 - [x] Generate a structured brief (JSON schema) with an LLM, validated in Python
 - [x] Label published vs. calculated figures in the output
-- [ ] Check that each figure is attached to the right series
-- [ ] Distinguish quoted, fitted and derived figures
+- [x] Check that each figure is attached to the right series
+- [x] Distinguish published, fixing, fitted and calculated figures
 
 ## Stack
 Python, pandas, DuckDB (SQL), Pydantic, GitHub Actions, Anthropic API (Claude).

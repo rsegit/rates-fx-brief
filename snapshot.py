@@ -1,7 +1,8 @@
 """Turn the ECB data in DuckDB into a small daily snapshot (JSON).
 
 The snapshot holds, per series, the latest value and the change versus the
-previous observation and versus one week earlier. It also adds the 2s10s
+previous observation and versus one week earlier, plus the type of source:
+published, fixing, fitted or calculated. It also adds the 2s10s
 slope of the yield curve. This file is the input for the morning brief.
 """
 
@@ -14,18 +15,27 @@ import duckdb
 DB_PATH = "data/ecb.duckdb"
 OUT_PATH = "output/snapshot.json"
 
-# Readable names for the ECB series keys, and the unit of each series.
+# Readable name, unit and source type for each ECB series key.
+#   published: an official rate the ECB publishes (EUR STR)
+#   fixing:    an ECB reference rate, a once-a-day fixing, not a live quote
+#   fitted:    a point on a curve the ECB estimates with a model (Svensson)
 NAMES = {
-    "EST.B.EU000A2X2A25.WT": ("ESTR", "rate"),
-    "EXR.D.USD.EUR.SP00.A": ("EURUSD", "fx"),
-    "EXR.D.GBP.EUR.SP00.A": ("EURGBP", "fx"),
-    "EXR.D.JPY.EUR.SP00.A": ("EURJPY", "fx"),
-    "EXR.D.CHF.EUR.SP00.A": ("EURCHF", "fx"),
-    "YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y": ("EUR_AAA_1Y", "rate"),
-    "YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y": ("EUR_AAA_2Y", "rate"),
-    "YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y": ("EUR_AAA_5Y", "rate"),
-    "YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y": ("EUR_AAA_10Y", "rate"),
-    "YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_30Y": ("EUR_AAA_30Y", "rate"),
+    "EST.B.EU000A2X2A25.WT": ("ESTR", "rate", "published"),
+    "EXR.D.USD.EUR.SP00.A": ("EURUSD", "fx", "fixing"),
+    "EXR.D.GBP.EUR.SP00.A": ("EURGBP", "fx", "fixing"),
+    "EXR.D.JPY.EUR.SP00.A": ("EURJPY", "fx", "fixing"),
+    "EXR.D.CHF.EUR.SP00.A": ("EURCHF", "fx", "fixing"),
+    "YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y": ("EUR_AAA_1Y", "rate", "fitted"),
+    "YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y": ("EUR_AAA_2Y", "rate", "fitted"),
+    "YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y": ("EUR_AAA_5Y", "rate", "fitted"),
+    "YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y": ("EUR_AAA_10Y", "rate", "fitted"),
+    "YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_30Y": ("EUR_AAA_30Y", "rate", "fitted"),
+}
+
+SOURCES = {
+    "published": "ECB published rate",
+    "fixing": "ECB reference rate (daily fixing, not a live quote)",
+    "fitted": "ECB fitted yield curve (Svensson model, not a traded quote)",
 }
 
 
@@ -68,7 +78,7 @@ def main() -> None:
     for key, latest_date, latest, previous, week_ago in rows:
         if key not in NAMES:
             continue
-        name, unit = NAMES[key]
+        name, unit, source_type = NAMES[key]
         series[name] = {
             "date": latest_date.isoformat(),
             "value": round(latest, 4),
@@ -76,7 +86,8 @@ def main() -> None:
             "change_1d": change(latest, previous, unit),
             "change_1w": change(latest, week_ago, unit),
             "change_unit": "bp" if unit == "rate" else "percent",
-            "source": "ECB, as published",
+            "source_type": source_type,
+            "source": SOURCES[source_type],
         }
 
     # Derived figure: slope of the curve. Marked as calculated, not quoted.
@@ -94,7 +105,8 @@ def main() -> None:
             "change_1d": slope_change("change_1d"),
             "change_1w": slope_change("change_1w"),
             "change_unit": "bp",
-            "source": "calculated: 10Y minus 2Y",
+            "source_type": "calculated",
+            "source": "calculated in this pipeline: 10Y minus 2Y",
         }
 
     snapshot = {

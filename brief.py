@@ -1,13 +1,18 @@
 """Turn output/snapshot.json into a short morning brief with Claude.
 
-The model returns the brief in a fixed structure (JSON schema). Python then
-checks every number in the text against the snapshot, so a number the model
-made up is caught and flagged instead of published.
+The model returns the brief in a fixed structure (JSON schema). For every
+number it writes, it also states which series and which field the number
+comes from. Python then checks that:
+  1. every number in the text is listed in those figures, and
+  2. each listed figure matches the value of that exact series and field.
+So a made-up number, or a real number attached to the wrong series, is caught
+and flagged instead of published.
 """
 
 import json
 import re
 import sys
+from typing import Literal
 
 import anthropic
 from pydantic import BaseModel
@@ -36,29 +41,44 @@ Style:
 - Write tenors as 1Y, 2Y, 5Y, 10Y, 30Y and the slope as 2s10s.
 - Do not write dates in the text.
 - Round levels as they appear in the snapshot or to fewer decimals, never more.
-- The 2s10s slope is calculated, not published by the ECB: say so once.
+- Be precise about sources, once each: FX levels are ECB reference rates (a daily
+  fixing, not live quotes), AAA yields come from a curve the ECB fits with a model,
+  and 2s10s is calculated in this pipeline.
+
+Figures:
+- In "figures", list every number you wrote in the text: the number exactly as
+  written (without % or bp), the series it belongs to, and the field
+  (value, change_1d or change_1w). For 2s10s use series EUR_AAA_2s10s_bp.
 """
+
+
+SeriesName = Literal[
+    "ESTR", "EURUSD", "EURGBP", "EURJPY", "EURCHF",
+    "EUR_AAA_1Y", "EUR_AAA_2Y", "EUR_AAA_5Y", "EUR_AAA_10Y", "EUR_AAA_30Y",
+    "EUR_AAA_2s10s_bp",
+]
+
+
+class Figure(BaseModel):
+    written: str  # the number exactly as it appears in the text, e.g. "3.20"
+    series: SeriesName
+    field: Literal["value", "change_1d", "change_1w"]
 
 
 class Brief(BaseModel):
     headline: str  # one sentence: the main thing to know today
-    rates: str  # 2-3 sentences on €STR and the AAA curve
-    fx: str  # 1-2 sentences on EUR against USD, GBP, JPY, CHF
+    rates: str  # at most 3 sentences on EUR STR and the AAA curve
+    fx: str  # at most 2 sentences on EUR against USD, GBP, JPY, CHF
     watch: list[str]  # up to 3 short points worth keeping an eye on
+    figures: list[Figure]  # every number used in the text, with its source
 
 
-def allowed_numbers(snapshot: dict) -> list[float]:
-    """Every number the brief may use: values and changes from the snapshot."""
-    numbers = []
-    for s in snapshot["series"].values():
-        for field in ("value", "change_1d", "change_1w"):
-            if s.get(field) is not None:
-                numbers.append(float(s[field]))
-    for d in snapshot["derived"].values():
-        for field in ("value", "change_1d", "change_1w"):
-            if d.get(field) is not None:
-                numbers.append(float(d[field]))
-    return numbers
+def lookup(snapshot: dict, series: str, field: str) -> float | None:
+    """The value of one field of one series in the snapshot, if it exists."""
+    entry = snapshot["series"].get(series) or snapshot["derived"].get(series)
+    if entry is None or entry.get(field) is None:
+        return None
+    return float(entry[field])
 
 
 def numbers_in_text(text: str) -> list[str]:
@@ -68,19 +88,36 @@ def numbers_in_text(text: str) -> list[str]:
     return re.findall(r"\d+(?:[.,]\d+)?", text)
 
 
-def matches(found: str, allowed: list[float]) -> bool:
-    """A number matches if it equals a snapshot number after rounding."""
-    value = float(found.replace(",", "."))
-    decimals = len(found.split(".")[1]) if "." in found else 0
+def matches(written: str, actual: float) -> bool:
+    """True if the written number equals the actual value after rounding.
+
+    Signs are ignored, because the text says "fell 0.32%" for a change of -0.32.
+    """
+    value = float(written.replace(",", "."))
+    decimals = len(written.split(".")[1]) if "." in written else 0
     tolerance = 0.5 * 10**-decimals + 1e-9
-    return any(abs(value - abs(a)) <= tolerance for a in allowed)
+    return abs(value - abs(actual)) <= tolerance
 
 
 def validate(brief: Brief, snapshot: dict) -> list[str]:
     """Return a list of problems; an empty list means the brief passed."""
-    allowed = allowed_numbers(snapshot)
+    problems = []
+
+    # 1. Every listed figure must match its own series and field.
+    for f in brief.figures:
+        actual = lookup(snapshot, f.series, f.field)
+        if actual is None:
+            problems.append(f"{f.written}: {f.series}.{f.field} is not in the data")
+        elif not matches(f.written, actual):
+            problems.append(f"{f.written}: {f.series}.{f.field} is {actual}")
+
+    # 2. Every number in the text must be listed as a figure.
+    listed = {f.written for f in brief.figures}
     text = " ".join([brief.headline, brief.rates, brief.fx, *brief.watch])
-    problems = [n for n in numbers_in_text(text) if not matches(n, allowed)]
+    for n in numbers_in_text(text):
+        if n not in listed:
+            problems.append(f"{n}: in the text but not linked to a series")
+
     if len(brief.watch) > 3:
         problems.append(f"{len(brief.watch)} watch points (max 3)")
     return problems
