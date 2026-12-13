@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T20:56:30+00:00",
+  "generated_at": "2026-12-13T21:21:10+00:00",
   "series": {
     "ESTR": {
       "date": "2026-12-10",
@@ -8,7 +8,8 @@
       "change_1d": -0.1,
       "change_1w": -0.2,
       "change_unit": "bp",
-      "source": "ECB, as published"
+      "source_type": "published",
+      "source": "ECB published rate"
     },
     "EURCHF": {
       "date": "2026-12-11",
@@ -17,7 +18,8 @@
       "change_1d": -0.29,
       "change_1w": 0.8,
       "change_unit": "percent",
-      "source": "ECB, as published"
+      "source_type": "fixing",
+      "source": "ECB reference rate (daily fixing, not a live quote)"
     },
     "EURGBP": {
       "date": "2026-12-11",
@@ -26,7 +28,8 @@
       "change_1d": 0.1,
       "change_1w": 0.11,
       "change_unit": "percent",
-      "source": "ECB, as published"
+      "source_type": "fixing",
+      "source": "ECB reference rate (daily fixing, not a live quote)"
     },
     "EURJPY": {
       "date": "2026-12-11",
@@ -35,7 +38,8 @@
       "change_1d": -0.32,
       "change_1w": 0.27,
       "change_unit": "percent",
-      "source": "ECB, as published"
+      "source_type": "fixing",
+      "source": "ECB reference rate (daily fixing, not a live quote)"
     },
     "EURUSD": {
       "date": "2026-12-11",
@@ -44,7 +48,8 @@
       "change_1d": -0.32,
       "change_1w": 0.18,
       "change_unit": "percent",
-      "source": "ECB, as published"
+      "source_type": "fixing",
+      "source": "ECB reference rate (daily fixing, not a live quote)"
     },
     "EUR_AAA_10Y": {
       "date": "2026-12-10",
@@ -53,7 +58,8 @@
       "change_1d": -3.0,
       "change_1w": -10.8,
       "change_unit": "bp",
-      "source": "ECB, as published"
+      "source_type": "fitted",
+      "source": "ECB fitted yield curve (Svensson model, not a traded quote)"
     },
     "EUR_AAA_1Y": {
       "date": "2026-12-10",
@@ -62,7 +68,8 @@
       "change_1d": 0.8,
       "change_1w": -2.9,
       "change_unit": "bp",
-      "source": "ECB, as published"
+      "source_type": "fitted",
+      "source": "ECB fitted yield curve (Svensson model, not a traded quote)"
     },
     "EUR_AAA_2Y": {
       "date": "2026-12-10",
@@ -71,7 +78,8 @@
       "change_1d": -0.2,
       "change_1w": -7.0,
       "change_unit": "bp",
-      "source": "ECB, as published"
+      "source_type": "fitted",
+      "source": "ECB fitted yield curve (Svensson model, not a traded quote)"
     },
     "EUR_AAA_30Y": {
       "date": "2026-12-10",
@@ -80,7 +88,8 @@
       "change_1d": -1.9,
       "change_1w": -6.3,
       "change_unit": "bp",
-      "source": "ECB, as published"
+      "source_type": "fitted",
+      "source": "ECB fitted yield curve (Svensson model, not a traded quote)"
     },
     "EUR_AAA_5Y": {
       "date": "2026-12-10",
@@ -89,7 +98,8 @@
       "change_1d": -1.6,
       "change_1w": -9.5,
       "change_unit": "bp",
-      "source": "ECB, as published"
+      "source_type": "fitted",
+      "source": "ECB fitted yield curve (Svensson model, not a traded quote)"
     }
   },
   "derived": {
@@ -98,7 +108,8 @@
       "change_1d": -2.8,
       "change_1w": -3.8,
       "change_unit": "bp",
-      "source": "calculated: 10Y minus 2Y"
+      "source_type": "calculated",
+      "source": "calculated in this pipeline: 10Y minus 2Y"
     }
   }
 }
