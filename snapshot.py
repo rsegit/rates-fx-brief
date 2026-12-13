@@ -82,10 +82,18 @@ def main() -> None:
     # Derived figure: slope of the curve. Marked as calculated, not quoted.
     derived = {}
     if "EUR_AAA_2Y" in series and "EUR_AAA_10Y" in series:
+        ten, two = series["EUR_AAA_10Y"], series["EUR_AAA_2Y"]
+
+        def slope_change(field: str) -> float | None:
+            if ten[field] is None or two[field] is None:
+                return None
+            return round(ten[field] - two[field], 1)
+
         derived["EUR_AAA_2s10s_bp"] = {
-            "value": round(
-                (series["EUR_AAA_10Y"]["value"] - series["EUR_AAA_2Y"]["value"]) * 100, 1
-            ),
+            "value": round((ten["value"] - two["value"]) * 100, 1),
+            "change_1d": slope_change("change_1d"),
+            "change_1w": slope_change("change_1w"),
+            "change_unit": "bp",
             "source": "calculated: 10Y minus 2Y",
         }
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T20:23:53+00:00",
+  "generated_at": "2026-12-13T20:44:46+00:00",
   "series": {
     "ESTR": {
       "date": "2026-12-10",
@@ -95,6 +95,9 @@
   "derived": {
     "EUR_AAA_2s10s_bp": {
       "value": 22.6,
+      "change_1d": -2.8,
+      "change_1w": -3.8,
+      "change_unit": "bp",
       "source": "calculated: 10Y minus 2Y"
     }
   }

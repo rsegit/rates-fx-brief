@@ -17,5 +17,8 @@ that briefing, and where LLMs fall short (for example, inventing numbers).
 - [ ] Generate a structured brief (JSON schema) with an LLM, validated in Python
 - [ ] Flag quoted vs. interpolated figures in the output
 
+## What the LLM got wrong
+First run: the model derived 2s10s changes itself. The arithmetic was right, but the figures were not in the source data. The validation step caught it. Fix: compute derived figures in Python and forbid the model from calculating.
+
 ## Stack
 Python, pandas, DuckDB, GitHub Actions, LLM API
