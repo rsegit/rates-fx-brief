@@ -1,1 +1,21 @@
-# rates-fx-brief
+# Rates & FX Morning Brief
+
+A daily pipeline that collects ECB interest-rate and FX data and turns it into a
+structured morning brief, with an LLM layer for the narrative.
+
+**Status:** in progress (started December 2026)
+
+## Why
+Treasury and trading teams start the day with a view on rates, funding and FX.
+This project explores how far a small, reliable pipeline plus an LLM can automate
+that briefing, and where LLMs fall short (for example, inventing numbers).
+
+## Plan
+- [ ] Fetch daily ECB rates (€STR, yield curve) and FX reference rates via the ECB Data API
+- [ ] Store history in DuckDB
+- [ ] Schedule daily runs with GitHub Actions
+- [ ] Generate a structured brief (JSON schema) with an LLM, validated in Python
+- [ ] Flag quoted vs. interpolated figures in the output
+
+## Stack
+Python, pandas, DuckDB, GitHub Actions, LLM API
