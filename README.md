@@ -11,8 +11,8 @@ This project explores how far a small, reliable pipeline plus an LLM can automat
 that briefing, and where LLMs fall short (for example, inventing numbers).
 
 ## Plan
-- [ ] Fetch daily ECB rates (€STR, yield curve) and FX reference rates via the ECB Data API
-- [ ] Store history in DuckDB
+- [x] Fetch daily ECB rates (€STR, yield curve) and FX reference rates via the ECB Data API
+- [x] Store history in DuckDB
 - [ ] Schedule daily runs with GitHub Actions
 - [ ] Generate a structured brief (JSON schema) with an LLM, validated in Python
 - [ ] Flag quoted vs. interpolated figures in the output
