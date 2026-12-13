@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-12-13T20:19:58+00:00",
+  "series": {
+    "ESTR": {
+      "date": "2026-12-10",
+      "value": 2.443,
+      "unit": "percent",
+      "change_1d": -0.1,
+      "change_1w": -0.2,
+      "change_unit": "bp",
+      "source": "ECB, as published"
+    },
+    "EURCHF": {
+      "date": "2026-12-11",
+      "value": 0.9297,
+      "unit": "foreign currency per EUR",
+      "change_1d": -0.29,
+      "change_1w": 0.8,
+      "change_unit": "percent",
+      "source": "ECB, as published"
+    },
+    "EURGBP": {
+      "date": "2026-12-11",
+      "value": 0.835,
+      "unit": "foreign currency per EUR",
+      "change_1d": 0.1,
+      "change_1w": 0.11,
+      "change_unit": "percent",
+      "source": "ECB, as published"
+    },
+    "EURJPY": {
+      "date": "2026-12-11",
+      "value": 174.42,
+      "unit": "foreign currency per EUR",
+      "change_1d": -0.32,
+      "change_1w": 0.27,
+      "change_unit": "percent",
+      "source": "ECB, as published"
+    },
+    "EURUSD": {
+      "date": "2026-12-11",
+      "value": 1.082,
+      "unit": "foreign currency per EUR",
+      "change_1d": -0.32,
+      "change_1w": 0.18,
+      "change_unit": "percent",
+      "source": "ECB, as published"
+    },
+    "EUR_AAA_10Y": {
+      "date": "2026-12-10",
+      "value": 3.2007,
+      "unit": "percent",
+      "change_1d": -3.0,
+      "change_1w": -10.8,
+      "change_unit": "bp",
+      "source": "ECB, as published"
+    },
+    "EUR_AAA_1Y": {
+      "date": "2026-12-10",
+      "value": 2.9493,
+      "unit": "percent",
+      "change_1d": 0.8,
+      "change_1w": -2.9,
+      "change_unit": "bp",
+      "source": "ECB, as published"
+    },
+    "EUR_AAA_2Y": {
+      "date": "2026-12-10",
+      "value": 2.9746,
+      "unit": "percent",
+      "change_1d": -0.2,
+      "change_1w": -7.0,
+      "change_unit": "bp",
+      "source": "ECB, as published"
+    },
+    "EUR_AAA_30Y": {
+      "date": "2026-12-10",
+      "value": 3.5687,
+      "unit": "percent",
+      "change_1d": -1.9,
+      "change_1w": -6.3,
+      "change_unit": "bp",
+      "source": "ECB, as published"
+    },
+    "EUR_AAA_5Y": {
+      "date": "2026-12-10",
+      "value": 2.9665,
+      "unit": "percent",
+      "change_1d": -1.6,
+      "change_1w": -9.5,
+      "change_unit": "bp",
+      "source": "ECB, as published"
+    }
+  },
+  "derived": {
+    "EUR_AAA_2s10s_bp": {
+      "value": 22.6,
+      "source": "calculated: 10Y minus 2Y"
+    }
+  }
+}

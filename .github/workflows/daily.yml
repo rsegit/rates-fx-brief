@@ -1,0 +1,39 @@
+name: Daily ECB snapshot
+
+on:
+  schedule:
+    - cron: "30 6 * * 1-5"   # weekdays 06:30 UTC (07:30 Amsterdam in winter)
+  workflow_dispatch:          # adds a "Run workflow" button on GitHub
+
+permissions:
+  contents: write             # needed to commit the snapshot back to the repo
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch ECB data into DuckDB
+        run: python fetch.py
+
+      - name: Build the snapshot
+        run: python snapshot.py
+
+      - name: Commit the snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/snapshot.json
+          git diff --cached --quiet || git commit -m "Daily snapshot $(date -u +%Y-%m-%d)"
+          git push
