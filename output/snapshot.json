@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-13T21:21:10+00:00",
+  "generated_at": "2026-12-14T09:01:06+00:00",
   "series": {
     "ESTR": {
-      "date": "2026-12-10",
-      "value": 2.443,
+      "date": "2026-12-11",
+      "value": 2.442,
       "unit": "percent",
       "change_1d": -0.1,
-      "change_1w": -0.2,
+      "change_1w": -0.3,
       "change_unit": "bp",
       "source_type": "published",
       "source": "ECB published rate"
