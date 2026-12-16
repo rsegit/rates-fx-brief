@@ -1,16 +1,16 @@
 # Rates & FX morning brief
 
-**AAA yields fell across 2Y to 10Y while the EURUSD fixing dropped 0.61% on the day.**
+**AAA yields in the 5Y and 10Y are down about 10bp over the week, while EURUSD has fallen 1.04% on the week.**
 
 ## Rates
-On the AAA curve the ECB fits with a model, the 5Y fell 5.7bp on the day to 2.91% (down 11.6bp on the week), and the 2Y fell 5.2bp to 2.92%. The 10Y fell a smaller 3.5bp to 3.17%, so 2s10s, calculated in this pipeline, steepened 1.7bp to 24.3bp. €STR was little changed at 2.443%.
+On the AAA curve, which the ECB fits with a model, the 5Y and 10Y yields are down 10.5bp and 10bp over the week, at 2.91% and 3.16%. Day on day the 2Y rose 1.6bp while the 10Y slipped 1bp, so the 2s10s slope, calculated in this pipeline, flattened 2.6bp to 21.8bp. €STR was unchanged on the day at 2.443%.
 
 ## FX
-In ECB reference rates (a daily fixing, not live quotes), EURUSD fell 0.61% to 1.0754 and is down 1.02% on the week. EURCHF is up 0.51% on the week at 0.9306, while EURGBP and EURJPY moved less.
+On ECB reference rates (a daily fixing, not live quotes), EURUSD is at 1.0733, down 0.2% on the day and 1.04% on the week. EURGBP rose 0.18% to 0.8368 and EURCHF rose 0.16% to 0.9321.
 
 ## Watch
-- AAA curve figures are one observation older than the FX fixings and €STR.
-- Whether the decline in 2Y to 5Y yields extends, with the 5Y down 11.6bp on the week.
-- EURUSD after a 1.02% weekly fall in the fixing.
+- Whether the weekly decline in 5Y and 10Y AAA yields continues.
+- Further flattening of 2s10s as the 2Y and 10Y moved in opposite directions on the day.
+- AAA curve data are one business day older than the FX fixings.
 
-_Generated 2026-12-15T08:29:13+00:00 by claude-opus-5-5 from ECB data. Every number was checked against the source data._
+_Generated 2026-12-16T07:29:22+00:00 by claude-opus-5-5 from ECB data. Every number was checked against the source data._
