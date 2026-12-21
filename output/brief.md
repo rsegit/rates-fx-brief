@@ -1,16 +1,16 @@
 # Rates & FX morning brief
 
-**Front-end AAA yields fell while 2s10s steepened 4.8bp to 28.5bp, and the euro is down 1.33% on the week against both the dollar and the yen.**
+**AAA euro yields rose across the curve on the day, led by a 10.2bp rise in the 2Y, while EURUSD is down 1.07% on the week.**
 
 ## Rates
-On the AAA curve the ECB fits with a model, the 2Y yield fell 5.4bp on the day to 2.87% and is down 10.9bp on the week, while the 5Y is down 11.6bp on the week. The 10Y slipped only 0.6bp to 3.15%, so 2s10s, calculated in this pipeline, steepened 4.8bp to 28.5bp. €STR was unchanged at 2.443%.
+On the ECB's model-fitted AAA curve, the 2Y rose 10.2bp to 2.97% and the 5Y 9.1bp to 2.96%, while the 10Y gained 6.2bp to 3.21%. The 2s10s slope, calculated in this pipeline, flattened 4.0bp on the day to 24.5bp but is still 1.8bp steeper on the week. ESTR stands at 2.447%, up 0.4bp.
 
 ## FX
-On ECB reference rates (a daily fixing, not live quotes), EURUSD is at 1.0711 and EURJPY at 172.65, both down 1.33% on the week, with EURJPY also down 0.44% on the day. EURCHF fell 0.26% on the day to 0.9302.
+On ECB reference rates, a daily fixing rather than live quotes, EURUSD fixed at 1.0704, down 0.07% on the day and 1.07% on the week. EURJPY is 0.89% lower on the week at 172.87, and EURGBP fell 0.24% on the day to 0.8365.
 
 ## Watch
-- 2s10s at 28.5bp after a 4.8bp steepening on the day.
-- EURJPY after a 0.44% daily drop, extending its weekly decline.
-- AAA curve figures are one day older than the FX fixings and €STR.
+- Whether the front end holds after the 2Y's 10.2bp daily rise.
+- 2s10s at 24.5bp after flattening 4.0bp on the day.
+- EURUSD near 1.0704 after a 1.07% weekly decline.
 
-_Generated 2026-12-18T07:36:53+00:00 by claude-opus-5-5 from ECB data. Every number was checked against the source data._
+_Generated 2026-12-21T07:52:43+00:00 by claude-opus-5-5 from ECB data. Every number was checked against the source data._
