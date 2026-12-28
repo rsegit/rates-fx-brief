@@ -1,16 +1,16 @@
 # Rates & FX morning brief
 
-**€STR rose 25.1bp on the day while AAA yields climbed across the curve over the week and 2s10s flattened slightly.**
+**AAA euro yields rose across the curve over the week, led by the belly, while ESTR moved up and the 2s10s slope flattened slightly.**
 
 ## Rates
-€STR, the ECB published rate, rose 25.1bp on the day to 2.697%, up 25.4bp on the week. On the AAA curve the ECB fits with a model, yields rose across all tenors over the week, led by 5Y at 3.0375% (+17.0bp) and 2Y at 3.0267% (+16.0bp), with 10Y up 14.3bp to 3.2953%. The 2s10s slope, calculated in this pipeline, narrowed 1.7bp on the week to 26.9bp.
+On the ECB's model-fitted AAA curve, the 5Y yield rose 17.0bp on the week to 3.04% and the 2Y gained 16.0bp to 3.03%, with the 10Y up 14.3bp to 3.30%. The 2s10s slope, calculated in this pipeline, narrowed 1.7bp on the week to 26.9bp. ESTR stood at 2.707%, up 26.4bp on the week.
 
 ## FX
-On ECB reference rates (a daily fixing, not live quotes), EURUSD fixed at 1.0695, up 0.16% on the day, and EURJPY at 173.21, up 0.28%. EURCHF was unchanged on the day at 0.9249 but down 0.57% on the week.
+On ECB reference rates (a daily fixing, not live quotes), EURUSD fixed at 1.0695, down 0.15% on the week, while EURCHF slipped 0.57% to 0.9249. EURJPY rose 0.32% on the week to 173.21.
 
 ## Watch
-- €STR at 2.697% after a 25.1bp one-day move.
-- 2s10s narrowing: down 1.1bp on the day and 1.7bp on the week.
-- EURCHF down 0.57% on the week.
+- Whether the weekly rise in 2Y and 5Y AAA yields extends further.
+- Direction of 2s10s after the 1.7bp weekly flattening.
+- EURCHF after its 0.57% weekly decline.
 
-_Generated 2026-12-25T07:39:46+00:00 by claude-opus-5-5 from ECB data. Every number was checked against the source data._
+_Generated 2026-12-28T07:55:47+00:00 by claude-opus-5-5 from ECB data. Every number was checked against the source data._
