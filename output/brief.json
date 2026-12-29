@@ -1,108 +1,103 @@
 {
   "brief": {
-    "headline": "AAA euro yields rose across the curve over the week, led by the belly, while ESTR moved up and the 2s10s slope flattened slightly.",
-    "rates": "On the ECB's model-fitted AAA curve, the 5Y yield rose 17.0bp on the week to 3.04% and the 2Y gained 16.0bp to 3.03%, with the 10Y up 14.3bp to 3.30%. The 2s10s slope, calculated in this pipeline, narrowed 1.7bp on the week to 26.9bp. ESTR stood at 2.707%, up 26.4bp on the week.",
-    "fx": "On ECB reference rates (a daily fixing, not live quotes), EURUSD fixed at 1.0695, down 0.15% on the week, while EURCHF slipped 0.57% to 0.9249. EURJPY rose 0.32% on the week to 173.21.",
+    "headline": "Euro AAA yields rose over the week and the curve steepened, while the euro eased against the dollar, sterling and Swiss franc.",
+    "rates": "On the AAA curve the ECB fits with a model, the 10Y yield stands at 3.3% after rising 8.6bp on the week, with the 5Y up 8.2bp and the 2Y up 5.3bp to 3.022%. The 2s10s slope, calculated in this pipeline, is at 27.8bp, 3.3bp steeper on the week. ESTR is at 2.705%, up 26bp on the week.",
+    "fx": "On ECB reference rates (a daily fixing, not live quotes), EURUSD is at 1.0677, down 0.28% on the week, and EURCHF is at 0.9237, down 0.43%. EURJPY moved the other way, up 0.31% on the week to 173.58.",
     "watch": [
-      "Whether the weekly rise in 2Y and 5Y AAA yields extends further.",
-      "Direction of 2s10s after the 1.7bp weekly flattening.",
-      "EURCHF after its 0.57% weekly decline."
+      "ESTR is up 26bp on the week, a large move for the overnight rate.",
+      "The AAA curve figures are older than the FX fixings and ESTR, so the curve has not yet been updated for the latest sessions.",
+      "EURCHF is the weakest of the euro crosses, down 0.43% on the week."
     ],
     "figures": [
       {
-        "written": "17.0",
-        "series": "EUR_AAA_5Y",
-        "field": "change_1w"
-      },
-      {
-        "written": "3.04",
-        "series": "EUR_AAA_5Y",
-        "field": "value"
-      },
-      {
-        "written": "16.0",
-        "series": "EUR_AAA_2Y",
-        "field": "change_1w"
-      },
-      {
-        "written": "3.03",
-        "series": "EUR_AAA_2Y",
-        "field": "value"
-      },
-      {
-        "written": "14.3",
-        "series": "EUR_AAA_10Y",
-        "field": "change_1w"
-      },
-      {
-        "written": "3.30",
+        "written": "3.3",
         "series": "EUR_AAA_10Y",
         "field": "value"
       },
       {
-        "written": "1.7",
-        "series": "EUR_AAA_2s10s_bp",
+        "written": "8.6",
+        "series": "EUR_AAA_10Y",
         "field": "change_1w"
       },
       {
-        "written": "26.9",
+        "written": "8.2",
+        "series": "EUR_AAA_5Y",
+        "field": "change_1w"
+      },
+      {
+        "written": "5.3",
+        "series": "EUR_AAA_2Y",
+        "field": "change_1w"
+      },
+      {
+        "written": "3.022",
+        "series": "EUR_AAA_2Y",
+        "field": "value"
+      },
+      {
+        "written": "27.8",
         "series": "EUR_AAA_2s10s_bp",
         "field": "value"
       },
       {
-        "written": "2.707",
+        "written": "3.3",
+        "series": "EUR_AAA_2s10s_bp",
+        "field": "change_1w"
+      },
+      {
+        "written": "2.705",
         "series": "ESTR",
         "field": "value"
       },
       {
-        "written": "26.4",
+        "written": "26",
         "series": "ESTR",
         "field": "change_1w"
       },
       {
-        "written": "1.0695",
+        "written": "1.0677",
         "series": "EURUSD",
         "field": "value"
       },
       {
-        "written": "0.15",
+        "written": "0.28",
         "series": "EURUSD",
         "field": "change_1w"
       },
       {
-        "written": "0.57",
-        "series": "EURCHF",
-        "field": "change_1w"
-      },
-      {
-        "written": "0.9249",
+        "written": "0.9237",
         "series": "EURCHF",
         "field": "value"
       },
       {
-        "written": "0.32",
+        "written": "0.43",
+        "series": "EURCHF",
+        "field": "change_1w"
+      },
+      {
+        "written": "0.31",
         "series": "EURJPY",
         "field": "change_1w"
       },
       {
-        "written": "173.21",
+        "written": "173.58",
         "series": "EURJPY",
         "field": "value"
       },
       {
-        "written": "1.7",
-        "series": "EUR_AAA_2s10s_bp",
+        "written": "26",
+        "series": "ESTR",
         "field": "change_1w"
       },
       {
-        "written": "0.57",
+        "written": "0.43",
         "series": "EURCHF",
         "field": "change_1w"
       }
     ]
   },
   "model": "claude-opus-5-5",
-  "snapshot_generated_at": "2026-12-28T07:55:47+00:00",
+  "snapshot_generated_at": "2026-12-29T07:48:35+00:00",
   "check": {
     "passed": true,
     "problems": []
