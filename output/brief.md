@@ -1,16 +1,16 @@
 # Rates & FX morning brief
 
-**Euro AAA yields rose over the week and the curve steepened, while the euro eased against the dollar, sterling and Swiss franc.**
+**The AAA curve steepened, with 2s10s up 2.6bp on the day to 30.4bp as short yields fell and long yields rose, while the euro eased against the dollar and sterling.**
 
 ## Rates
-On the AAA curve the ECB fits with a model, the 10Y yield stands at 3.3% after rising 8.6bp on the week, with the 5Y up 8.2bp and the 2Y up 5.3bp to 3.022%. The 2s10s slope, calculated in this pipeline, is at 27.8bp, 3.3bp steeper on the week. ESTR is at 2.705%, up 26bp on the week.
+On the ECB's model-fitted AAA curve, the 2Y yield fell 1.7bp to 3.005% while the 10Y rose 0.9bp to 3.309% and the 30Y rose 2.2bp to 3.696%. The 2s10s slope, calculated in this pipeline, stands at 30.4bp, up 3.0bp on the week. ESTR is at 2.698%, up 25.2bp over the week.
 
 ## FX
-On ECB reference rates (a daily fixing, not live quotes), EURUSD is at 1.0677, down 0.28% on the week, and EURCHF is at 0.9237, down 0.43%. EURJPY moved the other way, up 0.31% on the week to 173.58.
+On ECB reference rates, a daily fixing rather than live quotes, EURUSD fixed at 1.0662, down 0.14% on the day and 0.26% on the week. EURGBP fell 0.15% to 0.8341, while EURJPY is up 0.42% on the week at 173.57.
 
 ## Watch
-- ESTR is up 26bp on the week, a large move for the overnight rate.
-- The AAA curve figures are older than the FX fixings and ESTR, so the curve has not yet been updated for the latest sessions.
-- EURCHF is the weakest of the euro crosses, down 0.43% on the week.
+- Whether the 2s10s steepening extends beyond the 30.4bp level.
+- ESTR after its 25.2bp weekly rise.
+- EURUSD after its 0.26% weekly decline.
 
-_Generated 2026-12-29T07:48:35+00:00 by claude-opus-5-5 from ECB data. Every number was checked against the source data._
+_Generated 2026-12-30T07:40:26+00:00 by claude-opus-5-5 from ECB data. Every number was checked against the source data._
