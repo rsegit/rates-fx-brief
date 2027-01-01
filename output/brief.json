@@ -1,12 +1,12 @@
 {
   "brief": {
-    "headline": "Euro AAA yields rose across the curve with the long end leading, while the euro weakened against the dollar, yen and franc.",
-    "rates": "On the ECB's model-fitted AAA curve, the 10Y rose 2.9bp on the day to 3.338% and the 30Y rose 3.5bp to 3.73%, while the 2Y gained 2.1bp to 3.026%. The 2s10s slope, calculated in this pipeline, steepened 0.8bp to 31.2bp and is 3.2bp steeper on the week. ESTR was broadly stable at 2.699%.",
-    "fx": "On ECB reference rates, a daily fixing rather than live quotes, EURUSD fell 0.61% to 1.0597 and EURJPY fell 0.77% to 172.23. EURCHF eased 0.35% to 0.921, while EURGBP was little changed at 0.8345.",
+    "headline": "AAA euro yields rose across the curve with the long end leading, while the euro weakened against all four major currencies over the week.",
+    "rates": "On the ECB's model-fitted AAA curve, the 10Y yield rose 2.9bp on the day to 3.338% and 5.8bp on the week, with the 30Y up 6.6bp on the week to 3.73%. The 2Y rose 2.1bp to 3.026%, and the 2s10s slope, calculated in this pipeline, steepened 3.2bp on the week to 31.2bp. ESTR was little changed at 2.699%.",
+    "fx": "On ECB reference rates, a daily fixing rather than live quotes, EURUSD fell 1.03% on the week to 1.0585. EURJPY was down 0.64% at 172.11 and EURGBP down 0.5% at 0.833 over the week.",
     "watch": [
-      "Whether the curve keeps steepening: the 30Y is up 6.6bp and the 10Y 5.8bp on the week, against 2.6bp for the 2Y.",
-      "Further euro weakness against the dollar, with EURUSD down 0.76% on the week.",
-      "EURCHF, down 0.42% on the week at 0.921."
+      "Whether the long end keeps leading, after the 30Y rose 6.6bp on the week.",
+      "Further 2s10s steepening from 31.2bp.",
+      "EURUSD after a 1.03% weekly decline."
     ],
     "figures": [
       {
@@ -20,9 +20,14 @@
         "field": "value"
       },
       {
-        "written": "3.5",
+        "written": "5.8",
+        "series": "EUR_AAA_10Y",
+        "field": "change_1w"
+      },
+      {
+        "written": "6.6",
         "series": "EUR_AAA_30Y",
-        "field": "change_1d"
+        "field": "change_1w"
       },
       {
         "written": "3.73",
@@ -40,9 +45,9 @@
         "field": "value"
       },
       {
-        "written": "0.8",
+        "written": "3.2",
         "series": "EUR_AAA_2s10s_bp",
-        "field": "change_1d"
+        "field": "change_1w"
       },
       {
         "written": "31.2",
@@ -50,47 +55,37 @@
         "field": "value"
       },
       {
-        "written": "3.2",
-        "series": "EUR_AAA_2s10s_bp",
-        "field": "change_1w"
-      },
-      {
         "written": "2.699",
         "series": "ESTR",
         "field": "value"
       },
       {
-        "written": "0.61",
+        "written": "1.03",
         "series": "EURUSD",
-        "field": "change_1d"
+        "field": "change_1w"
       },
       {
-        "written": "1.0597",
+        "written": "1.0585",
         "series": "EURUSD",
         "field": "value"
       },
       {
-        "written": "0.77",
+        "written": "0.64",
         "series": "EURJPY",
-        "field": "change_1d"
+        "field": "change_1w"
       },
       {
-        "written": "172.23",
+        "written": "172.11",
         "series": "EURJPY",
         "field": "value"
       },
       {
-        "written": "0.35",
-        "series": "EURCHF",
-        "field": "change_1d"
+        "written": "0.5",
+        "series": "EURGBP",
+        "field": "change_1w"
       },
       {
-        "written": "0.921",
-        "series": "EURCHF",
-        "field": "value"
-      },
-      {
-        "written": "0.8345",
+        "written": "0.833",
         "series": "EURGBP",
         "field": "value"
       },
@@ -100,29 +95,19 @@
         "field": "change_1w"
       },
       {
-        "written": "5.8",
-        "series": "EUR_AAA_10Y",
-        "field": "change_1w"
+        "written": "31.2",
+        "series": "EUR_AAA_2s10s_bp",
+        "field": "value"
       },
       {
-        "written": "2.6",
-        "series": "EUR_AAA_2Y",
-        "field": "change_1w"
-      },
-      {
-        "written": "0.76",
+        "written": "1.03",
         "series": "EURUSD",
-        "field": "change_1w"
-      },
-      {
-        "written": "0.42",
-        "series": "EURCHF",
         "field": "change_1w"
       }
     ]
   },
   "model": "claude-opus-5-5",
-  "snapshot_generated_at": "2026-12-31T07:42:49+00:00",
+  "snapshot_generated_at": "2027-01-01T07:42:49+00:00",
   "check": {
     "passed": true,
     "problems": []
